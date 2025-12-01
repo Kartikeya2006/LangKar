@@ -1,0 +1,47 @@
+### Grammar
+
+- **Prog** →
+  - `Stmt* (Main Function)`
+  - `Functions*`
+- **Function Declaration** →
+  - `ident`
+  - `expr*`
+  - `scope`
+- **Stmt** →
+  - `exit(Expr)`
+  - `let ident = Expr`
+  - `ident`
+  - `if (Expr) Scope`
+  - `Scope`
+  - `rep (Expr) Scope`
+  - `return expr`
+- **ident** →
+  - `Expr`
+  - `ident++`
+  - `ident--`
+- **Scope** → 
+  - `Stmt*`
+- **Expr** →
+  - `Term`
+  - `BinExpr`
+- **BinExpr** →
+  - `Expr || Expr` (prec = 1)
+  - `Expr && Expr` (prec = 2)
+  - `Expr == Expr` (prec = 3)
+  - `Expr <= Expr` (prec = 3)
+  - `Expr < Expr` (prec = 3)
+  - `Expr >= Expr` (prec = 3)
+  - `Expr > Expr` (prec = 3)
+  - `Expr % Expr` (prec = 4)
+  - `Expr ^ Expr` (prec = 5)
+  - `Expr * Expr` (prec = 6)
+  - `Expr / Expr` (prec = 6)
+  - `Expr + Expr` (prec = 7)
+  - `Expr - Expr` (prec = 7)
+- **Term** →
+  - `int_lit`
+  - `ident`
+  - `function calling`
+- **Function Calling** →
+  - `ident`
+  - `expr*`
